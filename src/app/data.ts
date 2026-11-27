@@ -1,5 +1,4 @@
 import { zipSync, strToU8 } from "fflate";
-import renderer from "../../action/render.mjs?raw";
 import core from "../render/core-icons.json";
 import { pickIcons, readme, render, streakOf, usedIcons, type Config, type Data, type Day, type Icons, type Repo } from "../render";
 
@@ -20,6 +19,11 @@ export function loadAllIcons() {
 
 export function hasIcon(name: string) {
   return name.startsWith("brand:") ? !!store.brand[name.slice(6)] : !!store.symbol[name];
+}
+
+let rendererText = "";
+export async function loadRenderer() {
+  if (!rendererText) rendererText = await fetch("renderer.mjs").then((r) => r.text());
 }
 
 // Demo
@@ -292,12 +296,14 @@ export function profileFiles(c: Config, d: Data, avatar: string | null) {
   files["README.md"] = readme(c, d, svgs);
   files["profile.json"] = JSON.stringify(c, null, 2) + "\n";
   files[".profile/icons.json"] = JSON.stringify(pickIcons(store, usedIcons(c, d)));
-  files[".profile/render.mjs"] = renderer;
+  if (!rendererText) throw new Error("Renderer not loaded");
+  files[".profile/render.mjs"] = rendererText;
   files[".github/workflows/update.yml"] = WORKFLOW;
   return files;
 }
 
 export async function buildZip(c: Config, d: Data, avatar: string | null) {
+  await loadRenderer();
   const files: Record<string, Uint8Array> = {};
   for (const [path, text] of Object.entries(profileFiles(c, d, avatar))) files[path] = strToU8(text);
   const zip = zipSync(files, { level: 9 });

@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,4 +16,5 @@ await build({
   legalComments: "none",
   logLevel: "warning",
 });
+copyFileSync(join(root, "action/render.mjs"), join(root, "public/renderer.mjs"));
 console.log("renderer ok");

@@ -4,7 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, ty
 import { projectList } from "../render/blocks";
 import { deflateSync, inflateSync, strFromU8, strToU8 } from "fflate";
 import { BLOCKS, defaults, palette, render, REPO_URL, slug, usedIcons, type BlockId, type Config, type Data, type Lang, type ShapeName } from "../render";
-import { buildZip, DEMO, hasIcon, LoadError, loadAllIcons, loadProfile, profileFiles, store } from "./data";
+import { buildZip, DEMO, hasIcon, LoadError, loadAllIcons, loadProfile, loadRenderer, profileFiles, store } from "./data";
 import { existingReadme, install, InstallError, requestCode, submitToken, waitForToken, whoami, type DeviceCode } from "./install";
 import { SheetBody, type SheetId } from "./editors";
 import { DICTS, type Dict } from "./i18n";
@@ -621,6 +621,7 @@ function GetDialog({ t, config, data, avatar, onLogin, onClose }: { t: Dict; con
 
   const upload = async (who: string) => {
     setPhase("work");
+    await loadRenderer();
     const c = { ...config, login: who };
     await install(token.current, who, profileFiles(c, data, avatar), setStep);
     setPhase("done");
