@@ -96,7 +96,7 @@ For example, for user `ProTechPh`, the profile repository is `https://github.com
 
 ### Option 2: Manual Setup with Archive
 
-1. In the generator, click **Download** → **Download archive** to get a `.zip` containing all SVG assets, `README.md`, `profile.json`, `.profile/icons.json`, and `.github/workflows/update.yml`.
+1. In the generator, click **Download** → **Download archive** to get a `.zip` containing all SVG assets, `README.md`, `profile.json`, `.profile/render.mjs`, `.profile/icons.json`, and `.github/workflows/update.yml`. The renderer is included, so no published package or npx is needed.
 2. On GitHub, create a new **public** repository named exactly like your username (`github.com/<username>/<username>`).
 3. Commit and push the contents of the archive to the repository.
 4. Go to **Actions** → **Update profile** → **Enable workflow**, then use **Run workflow** to trigger the first update. No token or secret is needed — the built-in `GITHUB_TOKEN` is enough.
@@ -133,7 +133,12 @@ jobs:
       - name: Render
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx -y github:ProTechPh/expressive-profile || node .profile/render.mjs
+        run: |
+          if [ -f .profile/render.mjs ]; then
+            node .profile/render.mjs
+          else
+            node action/render.mjs
+          fi
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
@@ -169,11 +174,7 @@ To render a profile locally in any directory containing a `profile.json`:
 node /path/to/expressive-profile/action/render.mjs
 ```
 
-Or run via npx:
-
-```bash
-npx -y github:ProTechPh/expressive-profile
-```
+The generated archive also includes its own `.profile/render.mjs`, so the workflow works in any repository without npx or a published package.
 
 ### Building for Production
 

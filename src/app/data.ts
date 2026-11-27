@@ -1,4 +1,5 @@
 import { zipSync, strToU8 } from "fflate";
+import renderer from "../../action/render.mjs?raw";
 import core from "../render/core-icons.json";
 import { pickIcons, readme, render, streakOf, usedIcons, type Config, type Data, type Day, type Icons, type Repo } from "../render";
 
@@ -266,7 +267,12 @@ jobs:
       - name: Render
         env:
           GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-        run: npx -y github:ProTechPh/expressive-profile || node .profile/render.mjs
+        run: |
+          if [ -f .profile/render.mjs ]; then
+            node .profile/render.mjs
+          else
+            node action/render.mjs
+          fi
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
@@ -286,6 +292,7 @@ export function profileFiles(c: Config, d: Data, avatar: string | null) {
   files["README.md"] = readme(c, d, svgs);
   files["profile.json"] = JSON.stringify(c, null, 2) + "\n";
   files[".profile/icons.json"] = JSON.stringify(pickIcons(store, usedIcons(c, d)));
+  files[".profile/render.mjs"] = renderer;
   files[".github/workflows/update.yml"] = WORKFLOW;
   return files;
 }

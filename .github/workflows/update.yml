@@ -25,7 +25,12 @@ jobs:
       - name: Render
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx -y github:ProTechPh/expressive-profile || node .profile/render.mjs
+        run: |
+          if [ -f .profile/render.mjs ]; then
+            node .profile/render.mjs
+          else
+            node action/render.mjs
+          fi
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
