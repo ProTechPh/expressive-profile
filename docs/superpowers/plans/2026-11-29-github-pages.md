@@ -16,6 +16,8 @@
 - Default branch: `main`.
 - Public URL: `https://protechph.github.io/expressive-profile/`.
 - Vite production base: `/expressive-profile/`.
+- Pages runtime: Node.js 24.
+- Both Pages jobs must run only when `github.ref == 'refs/heads/main'`.
 - Use GitHub CLI for repository rename and Pages configuration.
 
 ## Review Focus
@@ -39,7 +41,7 @@
 
 - [x] **Step 1: Create `.github/workflows/pages.yml`**
 
-Use `push` on `main` and `workflow_dispatch`. Set `contents: read`, `pages: write`, and `id-token: write`. Build with Node.js 20 using `npm ci` and `npm run build`; configure Pages, upload `dist/`, and deploy with the official Pages actions.
+Use `push` on `main` and `workflow_dispatch`. Set `contents: read`, `pages: write`, and `id-token: write`. Guard both jobs with `github.ref == 'refs/heads/main'`. Build with Node.js 24 using `npm ci` and `npm run build`; configure Pages, upload `dist/`, and deploy with the official Pages actions.
 
 - [x] **Step 2: Verify the production build**
 
@@ -62,11 +64,11 @@ Expected: no whitespace errors; workflow contains the required permissions and d
 - Consumes: authenticated `gh` CLI with admin and workflow scopes.
 - Produces: repository named `ProTechPh/expressive-profile` with the Pages workflow on `main`.
 
-- [ ] **Step 1: Create a deployment branch and commit the workflow**
+- [x] **Step 1: Create a deployment branch and commit the workflow**
 
 Use the repository's Git workflow conventions and include the required commit attribution.
 
-- [ ] **Step 2: Rename the repository**
+- [x] **Step 2: Rename the repository**
 
 Run: `gh repo rename expressive-profile --yes`
 
@@ -76,7 +78,7 @@ Expected: repository URL becomes `https://github.com/ProTechPh/expressive-profil
 
 Ensure the local remote points to the renamed repository and the workflow is present on `main`.
 
-- [ ] **Step 4: Enable GitHub Pages for workflow deployments**
+- [x] **Step 4: Enable GitHub Pages for workflow deployments**
 
 Use `gh api` to create the Pages site with `build_type=workflow`, or confirm it already exists.
 

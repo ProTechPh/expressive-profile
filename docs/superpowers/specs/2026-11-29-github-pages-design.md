@@ -21,7 +21,7 @@ Publish the existing Vite application at `https://protechph.github.io/expressive
 
 - Repository owner is `ProTechPh` and the default branch is `main`.
 - GitHub CLI is authenticated with repository administration and workflow scopes.
-- The project uses Node.js 20, npm, and Vite.
+- The Pages workflow uses Node.js 24, npm, and Vite; the existing profile renderer remains on Node.js 20.
 
 ## Approaches considered
 
