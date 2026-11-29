@@ -269,6 +269,7 @@ jobs:
         with:
           node-version: 20
       - name: Render
+        if: \${{ hashFiles('profile.json') != '' }}
         env:
           GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -278,6 +279,7 @@ jobs:
             node action/render.mjs
           fi
       - name: Commit
+        if: \${{ hashFiles('profile.json') != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
